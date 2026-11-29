@@ -1926,6 +1926,14 @@ public class SubjectController {
     }
 
     /**
+     * 284. 窥视迭代器
+     */
+    @GetMapping(value = "/peekingIterator")
+    public void peekingIterator(){
+        subjectService.peekingIterator();
+    }
+
+    /**
      * 285. 二叉搜索树中的中序后继
      */
     @GetMapping(value = "/inorderSuccessor285")

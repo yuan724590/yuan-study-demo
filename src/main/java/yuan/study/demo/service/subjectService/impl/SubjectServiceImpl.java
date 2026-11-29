@@ -7126,6 +7126,45 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
+    public String peekingIterator(){
+        List<Integer> list = Arrays.asList(1,2,3);
+        Iterator<Integer> iterator = list.iterator();
+        PeekingIterator peekingIterator = new PeekingIterator(iterator);
+        System.out.println(peekingIterator.next());
+        System.out.println(peekingIterator.peek());
+        System.out.println(peekingIterator.next());
+        System.out.println(peekingIterator.next());
+        System.out.println(peekingIterator.hasNext());
+        return "success";
+    }
+
+    class PeekingIterator implements Iterator<Integer> {
+        private final Iterator<Integer> iterator;
+        private Integer nextElement;
+
+        public PeekingIterator(Iterator<Integer> iterator) {
+            this.iterator = iterator;
+            nextElement = iterator.next();
+        }
+
+        public Integer peek() {
+            return nextElement;
+        }
+
+        @Override
+        public Integer next() {
+            Integer ret = nextElement;
+            nextElement = iterator.hasNext() ? iterator.next() : null;
+            return ret;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return nextElement != null;
+        }
+    }
+
+    @Override
     public String inorderSuccessor(){
         TreeNode treeNode = new TreeNode(2, 1, null);
         TreeNode treeNode1 = new TreeNode(3, treeNode, new TreeNode(4));
