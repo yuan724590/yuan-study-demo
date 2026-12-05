@@ -1942,6 +1942,14 @@ public class SubjectController {
     }
 
     /**
+     * 287. 寻找重复数
+     */
+    @GetMapping(value = "/findDuplicate")
+    public void findDuplicate(){
+        subjectService.findDuplicate();
+    }
+
+    /**
      * 289. 生命游戏
      */
     @GetMapping(value = "/gameOfLife")

@@ -7195,6 +7195,26 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
+    public String findDuplicate(){
+        System.out.println(JSON.toJSONString(findDuplicate(new int[]{1,3,4,2,2})));
+        return "success";
+    }
+
+    public int findDuplicate(int[] nums) {
+        int slow = 0, fast = 0;
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+        slow = 0;
+        while (slow != fast) {
+            slow = nums[slow];
+            fast = nums[fast];
+        }
+        return slow;
+    }
+
+    @Override
     public String gameOfLife(){
         int[][] arr = new int[][]{{0,0,0,0,0},{0,0,1,0,0},{0,0,1,0,0},{0,0,1,0,0},{0,0,0,0,0}};
         gameOfLife(arr);
