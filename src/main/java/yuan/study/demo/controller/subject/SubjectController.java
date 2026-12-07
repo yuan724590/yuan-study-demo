@@ -1958,6 +1958,14 @@ public class SubjectController {
     }
 
     /**
+     * 290. 单词规律
+     */
+    @GetMapping(value = "/wordPattern")
+    public void wordPattern(){
+        subjectService.wordPattern();
+    }
+
+    /**
      * 295. 数据流的中位数
      * 同yuan.study.demo.controller.subject.OfferSubjectController#medianFinder(),故跳过
      */
