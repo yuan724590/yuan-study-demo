@@ -1979,6 +1979,14 @@ public class SubjectController {
     }
 
     /**
+     * 299. 猜数字游戏
+     */
+    @GetMapping(value = "/getHint")
+    public void getHint(){
+        subjectService.getHint();
+    }
+
+    /**
      * 300. 最长递增子序列
      */
     @GetMapping(value = "/lengthOfLIS")

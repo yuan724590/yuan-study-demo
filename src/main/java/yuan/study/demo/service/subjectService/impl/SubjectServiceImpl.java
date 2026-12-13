@@ -7373,6 +7373,31 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
+    public String getHint(){
+        System.out.println(JSON.toJSONString(getHint("1123", "0111")));
+        return "success";
+    }
+
+    public String getHint(String secret, String guess) {
+        int bulls = 0, n = secret.length();
+        int[] cntS = new int[10];
+        int[] cntG = new int[10];
+        for (int i = 0; i < n; i++) {
+            if (secret.charAt(i) == guess.charAt(i)) {
+                bulls++;
+            } else {
+                cntS[secret.charAt(i) - '0']++;
+                cntG[guess.charAt(i) - '0']++;
+            }
+        }
+        int cows = 0;
+        for (int i = 0; i < 10; ++i) {
+            cows += Math.min(cntS[i], cntG[i]);
+        }
+        return bulls + "A" + cows + "B";
+    }
+
+    @Override
     public String lengthOfLIS(){
         System.out.println(JSON.toJSONString(lengthOfLIS(new int[]{10,9,2,5,3,7,101,18})));
         return "success";
