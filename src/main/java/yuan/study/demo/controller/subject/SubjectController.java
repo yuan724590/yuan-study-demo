@@ -1995,6 +1995,14 @@ public class SubjectController {
     }
 
     /**
+     * 301. 删除无效的括号
+     */
+    @GetMapping(value = "/removeInvalidParentheses")
+    public void removeInvalidParentheses(){
+        subjectService.removeInvalidParentheses();
+    }
+
+    /**
      * 304. 二维区域和检索 - 矩阵不可变
      */
     @GetMapping(value = "/numMatrix")
