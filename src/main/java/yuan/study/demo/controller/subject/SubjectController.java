@@ -2003,6 +2003,14 @@ public class SubjectController {
     }
 
     /**
+     * 303. 区域和检索 - 数组不可变
+     */
+    @GetMapping(value = "/numArray")
+    public void numArray(){
+        subjectService.numArray();
+    }
+
+    /**
      * 304. 二维区域和检索 - 矩阵不可变
      */
     @GetMapping(value = "/numMatrix")

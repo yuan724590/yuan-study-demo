@@ -7504,6 +7504,37 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
+    public String numArray(){
+        NumArray na = new NumArray(new int[]{-2, 0, 3, -5, 2, -1});
+        System.out.println(na.sumRange(0, 2));
+        System.out.println(na.sumRange(2, 5));
+        System.out.println(na.sumRange(0, 5));
+        return "success";
+    }
+
+    static class NumArray {
+
+        int[] sumArr;
+
+        public NumArray(int[] nums) {
+            int n = nums.length;
+            sumArr = new int[n];
+            sumArr[0] = nums[0];
+            for (int i = 1; i < n; i++) {
+                sumArr[i] = sumArr[i - 1] + nums[i];
+            }
+        }
+
+        public int sumRange(int left, int right) {
+            int sum = 0;
+            if(left > 0){
+                sum -= sumArr[left - 1];
+            }
+            return sum + sumArr[right];
+        }
+    }
+
+    @Override
     public String numMatrix(){
         int[][] arr = new int[][]{{3,0,1,4,2},{5,6,3,2,1},{1,2,0,1,5},{4,1,0,1,7},{1,0,3,0,5}};
         NumMatrix numMatrix = new NumMatrix(arr);
