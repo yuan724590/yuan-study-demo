@@ -1966,6 +1966,14 @@ public class SubjectController {
     }
 
     /**
+     * 292. Nim 游戏
+     */
+    @GetMapping(value = "/canWinNim")
+    public void canWinNim(){
+        subjectService.canWinNim();
+    }
+
+    /**
      * 295. 数据流的中位数
      * 同yuan.study.demo.controller.subject.OfferSubjectController#medianFinder(),故跳过
      */

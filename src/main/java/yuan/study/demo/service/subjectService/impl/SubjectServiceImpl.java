@@ -7312,6 +7312,16 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
+    public String canWinNim(){
+        System.out.println(canWinNim(4));
+        return "success";
+    }
+
+    public boolean canWinNim(int n) {
+        return n % 4 != 0;
+    }
+
+    @Override
     public String serialize(){
         TreeNode treeNode = new TreeNode(2);
         TreeNode treeNode1 = new TreeNode(3, 4, 5);
