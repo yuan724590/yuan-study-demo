@@ -2027,6 +2027,14 @@ public class SubjectController {
     }
 
     /**
+     * 306. 累加数
+     */
+    @GetMapping(value = "/isAdditiveNumber")
+    public void isAdditiveNumber(){
+        subjectService.isAdditiveNumber();
+    }
+
+    /**
      * 309. 最佳买卖股票时机含冷冻期
      */
     @GetMapping(value = "/max/profit5")
