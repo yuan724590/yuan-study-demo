@@ -7640,6 +7640,52 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
+    public String numArray307(){
+        NumArray307 numArray = new NumArray307(new int[]{1, 3, 5});
+        System.out.println(numArray.sumRange(0, 2));
+        numArray.update(1, 2);
+        System.out.println(numArray.sumRange(0, 2));
+        return "success";
+    }
+
+    class NumArray307 {
+
+        private final int[] nums;
+        private final int[] tree;
+
+        public NumArray307(int[] nums) {
+            int n = nums.length;
+            this.nums = new int[n];
+            // 使 update 中算出的 delta = nums[i]
+            tree = new int[n + 1];
+            for (int i = 0; i < n; i++) {
+                update(i, nums[i]);
+            }
+        }
+
+        public void update(int index, int val) {
+            int delta = val - nums[index];
+            nums[index] = val;
+            for (int i = index + 1; i < tree.length; i += i & -i) {
+                tree[i] += delta;
+            }
+        }
+
+        private int prefixSum(int i) {
+            int s = 0;
+            // i -= i & -i 的另一种写法
+            for (; i > 0; i &= i - 1) {
+                s += tree[i];
+            }
+            return s;
+        }
+
+        public int sumRange(int left, int right) {
+            return prefixSum(right + 1) - prefixSum(left);
+        }
+    }
+
+    @Override
     public String maxProfit5(){
         System.out.println(JSON.toJSONString(maxProfit5(new int[]{1,7,2,4})));
         return "success";

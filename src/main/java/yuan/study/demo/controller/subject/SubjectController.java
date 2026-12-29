@@ -2035,6 +2035,14 @@ public class SubjectController {
     }
 
     /**
+     * 307. 区域和检索 - 数组可修改
+     */
+    @GetMapping(value = "/numArray307")
+    public void numArray307(){
+        subjectService.numArray307();
+    }
+
+    /**
      * 309. 最佳买卖股票时机含冷冻期
      */
     @GetMapping(value = "/max/profit5")
