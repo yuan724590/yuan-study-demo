@@ -2051,6 +2051,14 @@ public class SubjectController {
     }
 
     /**
+     * 310. 最小高度树
+     */
+    @GetMapping(value = "/findMinHeightTrees")
+    public void findMinHeightTrees(){
+        subjectService.findMinHeightTrees();
+    }
+
+    /**
      * 312. 戳气球
      */
     @GetMapping(value = "/max/coins")
