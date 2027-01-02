@@ -2099,6 +2099,14 @@ public class SubjectController {
     }
 
     /**
+     * 319. 灯泡开关
+     */
+    @GetMapping(value = "/bulbSwitch")
+    public void bulbSwitch(){
+        subjectService.bulbSwitch();
+    }
+
+    /**
      * 321. 拼接最大数
      */
     @GetMapping(value = "/maxNumber")

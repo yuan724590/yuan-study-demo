@@ -7994,6 +7994,16 @@ public class SubjectServiceImpl implements SubjectService {
     }
 
     @Override
+    public String bulbSwitch(){
+        System.out.println(JSON.toJSONString(bulbSwitch(5)));
+        return "success";
+    }
+
+    public int bulbSwitch(int n) {
+        return (int) Math.sqrt(n);
+    }
+
+    @Override
     public String maxNumber(){
         System.out.println(JSON.toJSONString(maxNumber(new int[]{3,4,6,5}, new int[]{9,1,2,5,8,3}, 5)));
         return "success";
